@@ -11,6 +11,7 @@ import static java.util.Arrays.asList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
+import java.util.TreeSet;
 import junit.framework.TestCase;
 import org.pcollections.PVector;
 import org.pcollections.TreePVector;
@@ -89,6 +90,36 @@ public class TreePVectorTest extends TestCase {
       int end = r.nextInt(pvec.size() + 1), start = r.nextInt(end + 1);
       UtilityTest.assertEqualsAndHash(pvec.subList(start, end), list.subList(start, end));
     }
+  }
+
+  /** Compares minusAll() to java.util.List.removeAll(), with many equal elements. */
+  public void testMinusAllRandomlyAgainstJavaList() {
+    Random r = new Random(123);
+    for (int i = 0; i < 1000; i++) {
+      List<Integer> list = randomSmallValues(r);
+      List<Integer> removed = randomSmallValues(r);
+      PVector<Integer> pvec = TreePVector.from(list);
+
+      PVector<Integer> actual = pvec.minusAll(removed);
+
+      UtilityTest.assertEqualsAndHash(list, pvec); // unchanged
+      if (!list.removeAll(removed)) assertSame(pvec, actual);
+      UtilityTest.assertEqualsAndHash(list, actual);
+    }
+  }
+
+  private static List<Integer> randomSmallValues(Random r) {
+    List<Integer> list = new LinkedList<Integer>();
+    for (int n = r.nextInt(10); n > 0; n--) list.add(r.nextInt(6) > 0 ? r.nextInt(6) : null);
+    return list;
+  }
+
+  public void testMinusAllRemovesEveryOccurrence() {
+    PVector<String> pvec = TreePVector.from(asList("a", "b", null, "a", "c", "a", "b", null));
+    assertEquals(asList(null, "c", null), pvec.minusAll(asList("a", "b")));
+    assertEquals(asList("b", "c", "b"), pvec.minusAll(asList("a", null)));
+    // a collection that doesn't accept null:
+    assertEquals(asList("b", null, "c", "b", null), pvec.minusAll(new TreeSet<>(asList("a"))));
   }
 
   public void testIterator() {

@@ -8,9 +8,11 @@ package org.pcollections;
 
 import java.io.Serializable;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map.Entry;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * A persistent vector of elements.
@@ -131,8 +133,16 @@ public class TreePVector<E> extends AbstractUnmodifiableList<E>
   }
 
   public TreePVector<E> minusAll(final Collection<?> list) {
+    if (list.isEmpty()) return this;
+
+    // copied to a HashSet because list.contains() may be slow, or may not accept null:
+    final Set<Object> removed = new HashSet<Object>(list);
     TreePVector<E> result = this;
-    for (Object e : list) result = result.minus(e);
+    int i = 0; // index in result
+    for (E e : this) {
+      if (removed.contains(e)) result = result.minus(i);
+      else i++;
+    }
     return result;
   }
 
