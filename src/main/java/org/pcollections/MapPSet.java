@@ -97,11 +97,13 @@ public final class MapPSet<E> extends AbstractUnmodifiableSet<E> implements PSet
   public MapPSet<E> plusAll(final Collection<? extends E> list) {
     PMap<E, Object> map = this.map;
     for (E e : list) map = map.plus(e, In.IN);
+    if (map == this.map) return this;
     return from(map);
   }
 
   public MapPSet<E> minusAll(final Collection<?> list) {
     PMap<E, Object> map = this.map.minusAll(list);
+    if (map == this.map) return this;
     return from(map);
   }
 

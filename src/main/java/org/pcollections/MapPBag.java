@@ -128,6 +128,7 @@ public final class MapPBag<E> extends AbstractUnmodifiableCollection<E>
   public MapPBag<E> minusAll(final Collection<?> list) {
     // removes _all_ elements found in list, i.e. counts are irrelevant:
     PMap<E, Integer> map = this.map.minusAll(list);
+    if (map == this.map) return this;
     return new MapPBag<E>(map, size(map)); // (completely recomputes size)
   }
 
