@@ -8,7 +8,7 @@ plugins {
 defaultTasks 'build'
 
 group = 'org.pcollections'
-version = '5.0.1'
+version = '5.0.2-SNAPSHOT'
 
 description = """PCollections"""
 
