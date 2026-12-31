@@ -68,14 +68,14 @@ PCollections is in the [Maven Central repository](https://search.maven.org/searc
 <dependency>
     <groupId>org.pcollections</groupId>
     <artifactId>pcollections</artifactId>
-    <version>5.0.0</version>
+    <version>6.0.0</version>
 </dependency>
 ```
 
 or Gradle:
 
 ```groovy
-compile 'org.pcollections:pcollections:5.0.0'
+compile 'org.pcollections:pcollections:6.0.0'
 ```
 
 ### Example Code
