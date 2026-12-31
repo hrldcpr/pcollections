@@ -18,11 +18,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import java.util.TreeSet;
 import junit.framework.TestCase;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.pcollections.HashTreePMap;
 import org.pcollections.HashTreePSet;
+import org.pcollections.IntTreePMap;
 import org.pcollections.MapPSet;
 import org.pcollections.PMap;
 import org.pcollections.PSet;
@@ -96,6 +98,52 @@ public class MapPSetTest extends TestCase {
     assertEquals(2, set.plusAll(Collections.singleton("b")).size());
     assertTrue(set.minusAll(Collections.singleton("a")).isEmpty());
     assertEquals(1, set.size());
+  }
+
+  public void testIntegerSetBulkOperations() {
+    MapPSet<Integer> empty = MapPSet.from(IntTreePMap.empty());
+    MapPSet<Integer> left =
+        empty.plusAll(Arrays.asList(Integer.MAX_VALUE, 2, Integer.MIN_VALUE, 0));
+    MapPSet<Integer> right =
+        MapPSet.from(
+            IntTreePMap.<Object>empty()
+                .plus(Integer.MIN_VALUE, null)
+                .plus(-1, new Object())
+                .plus(1, null)
+                .plus(Integer.MAX_VALUE, new Object()));
+
+    MapPSet<Integer> union = left.plusAll(right);
+    assertEquals(
+        Arrays.asList(Integer.MIN_VALUE, -1, 0, 1, 2, Integer.MAX_VALUE), new ArrayList<>(union));
+    assertEquals(Arrays.asList(0, 2), new ArrayList<>(left.minusAll(right)));
+    // The union must have set markers, even when the other map holds arbitrary values.
+    assertSame(union, union.plusAll(new ArrayList<>(right)));
+    assertSame(left, left.plusAll(left));
+    assertSame(left, left.minusAll(empty.plus(-1).plus(1)));
+    assertSame(empty, empty.minusAll(left));
+    assertTrue(left.minusAll(left).isEmpty());
+  }
+
+  public void testIntegerSetBulkOperationsAgainstTreeSet() {
+    Random random = new Random(118);
+    MapPSet<Integer> actual = MapPSet.from(IntTreePMap.empty());
+    Set<Integer> expected = new TreeSet<>();
+    for (int i = 0; i < 150; i++) {
+      List<Integer> values = new ArrayList<>();
+      for (int j = 0; j < 24; j++) values.add(random.nextInt(256) - 128);
+      MapPSet<Integer> keys = MapPSet.from(IntTreePMap.empty(), values);
+      MapPSet<Integer> previous = actual;
+      List<Integer> snapshot = new ArrayList<>(expected);
+      if (random.nextBoolean()) {
+        actual = actual.plusAll(keys);
+        expected.addAll(values);
+      } else {
+        actual = actual.minusAll(keys);
+        expected.removeAll(values);
+      }
+      assertEquals(new ArrayList<>(expected), new ArrayList<>(actual));
+      assertEquals(snapshot, new ArrayList<>(previous));
+    }
   }
 
   public void testBehavesLikeHashTreePSet() {

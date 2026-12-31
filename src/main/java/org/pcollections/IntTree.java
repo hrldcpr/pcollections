@@ -8,6 +8,7 @@ package org.pcollections;
 
 import java.io.Serializable;
 import java.util.AbstractMap.SimpleImmutableEntry;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Map.Entry;
 import java.util.NoSuchElementException;
@@ -134,6 +135,82 @@ class IntTree<V> implements Serializable {
     IntTree<V> newLeft = left.withKey((left.key + this.key) - newKey);
 
     return rebalanced(newKey, newValue, newLeft, newRight);
+  }
+
+  // Set operations use the membership marker, never the other map's values.
+  // A null marker means removal.
+  IntTree<V> withSetKeys(final IntTree<?> keys, final V marker) {
+    if (keys.size == 0 || (size == 0 && marker == null)) return this;
+    if (keys.size == 1) return marker == null ? minus(keys.key) : plus(keys.key, marker);
+    final int[] sorted = new int[keys.size];
+    keys.copyKeys(sorted, 0, 0);
+    return withSetKeys(sorted, 0, sorted.length, 0, marker);
+  }
+
+  private void copyKeys(final int[] keys, final int from, final long parent) {
+    if (size == 0) return;
+    final int mid = from + left.size;
+    final long absolute = parent + key;
+    keys[mid] = (int) absolute;
+    left.copyKeys(keys, from, absolute);
+    right.copyKeys(keys, mid + 1, absolute);
+  }
+
+  // Partition [from, to) at each node using its absolute key. Subtrees with no edits stay shared.
+  private IntTree<V> withSetKeys(
+      final int[] keys, final int from, final int to, final long parent, final V marker) {
+    if (from == to || (size == 0 && marker == null)) return this;
+    if (to - from == 1) {
+      final long relative = keys[from] - parent;
+      return marker == null ? minus(relative) : plus(relative, marker);
+    }
+    if (size == 0) {
+      final int mid = (from + to) >>> 1;
+      final long pivot = keys[mid];
+      return new IntTree<V>(
+          pivot - parent,
+          marker,
+          withSetKeys(keys, from, mid, pivot, marker),
+          withSetKeys(keys, mid + 1, to, pivot, marker));
+    }
+
+    final long absolute = parent + key;
+    final int match = Arrays.binarySearch(keys, from, to, (int) absolute);
+    final int split = match >= 0 ? match : ~match;
+    final IntTree<V> newLeft = left.withSetKeys(keys, from, split, absolute, marker);
+    final IntTree<V> newRight =
+        right.withSetKeys(keys, match >= 0 ? split + 1 : split, to, absolute, marker);
+    final V updated = match >= 0 && marker != null ? marker : value;
+    final IntTree<V> result =
+        newLeft == left && newRight == right && updated == value
+            ? this
+            : join(key, updated, newLeft, newRight);
+    return match >= 0 && marker == null ? result.minus(key) : result;
+  }
+
+  // A bulk edit can change the weight of a child by more than one. Descend the heavier
+  // side until the two trees fit, adjusting the inner child's key to its new parent.
+  private static <V> IntTree<V> join(
+      final long key, final V value, final IntTree<V> left, final IntTree<V> right) {
+    if (left.size + right.size > 1) {
+      if (left.size >= (long) OMEGA * right.size) {
+        final IntTree<V> inner = left.right;
+        return rebalanced(
+            key + left.key,
+            left.value,
+            left.left,
+            join(-left.key, value, inner.withKey(inner.key + left.key), right));
+      }
+      if (right.size >= (long) OMEGA * left.size) {
+        final IntTree<V> inner = right.left;
+        return rebalanced(
+            key + right.key,
+            right.value,
+            join(-right.key, value, left, inner.withKey(inner.key + right.key)),
+            right.right);
+      }
+    }
+    return new IntTree<V>(key, value, left, right);
   }
 
   /**

@@ -104,6 +104,11 @@ public final class IntTreePMap<V> extends AbstractUnmodifiableMap<Integer, V>
     return withRoot(root);
   }
 
+  IntTreePMap<V> withSetKeys(final IntTreePMap<?> keys, final V marker) {
+    if (marker == null && this == keys && !isEmpty()) return empty();
+    return withRoot(root.withSetKeys(keys.root, marker));
+  }
+
   IntTreePMap<V> withKeysChangedAbove(final int key, final int delta) {
     return withRoot(root.changeKeysAbove(key, delta));
   }

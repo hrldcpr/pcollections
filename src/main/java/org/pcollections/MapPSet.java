@@ -94,7 +94,22 @@ public final class MapPSet<E> extends AbstractUnmodifiableSet<E> implements PSet
     return new MapPSet<E>(map.minus(e));
   }
 
+  private boolean hasCompatibleIntKeys(final Collection<?> list) {
+    return map instanceof IntTreePMap
+        && list instanceof MapPSet
+        && ((MapPSet<?>) list).map instanceof IntTreePMap;
+  }
+
+  // Both backing maps have integer keys. Only transfer keys, since from(map) accepts any values.
+  @SuppressWarnings("unchecked")
+  private MapPSet<E> withIntKeys(final MapPSet<?> other, final In marker) {
+    final IntTreePMap<Object> current = (IntTreePMap<Object>) map;
+    final IntTreePMap<Object> result = current.withSetKeys((IntTreePMap<?>) other.map, marker);
+    return result == current ? this : (MapPSet<E>) from(result);
+  }
+
   public MapPSet<E> plusAll(final Collection<? extends E> list) {
+    if (hasCompatibleIntKeys(list)) return withIntKeys((MapPSet<?>) list, In.IN);
     PMap<E, Object> map = this.map;
     for (E e : list) map = map.plus(e, In.IN);
     if (map == this.map) return this;
@@ -102,6 +117,7 @@ public final class MapPSet<E> extends AbstractUnmodifiableSet<E> implements PSet
   }
 
   public MapPSet<E> minusAll(final Collection<?> list) {
+    if (hasCompatibleIntKeys(list)) return withIntKeys((MapPSet<?>) list, null);
     PMap<E, Object> map = this.map.minusAll(list);
     if (map == this.map) return this;
     return from(map);
