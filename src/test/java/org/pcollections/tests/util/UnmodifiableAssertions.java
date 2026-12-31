@@ -27,7 +27,7 @@ public class UnmodifiableAssertions {
     assertThrows(
         UnsupportedOperationException.class, () -> map.compute(sampleKey, (k, v) -> fail()));
     assertThrows(
-        UnsupportedOperationException.class, () -> map.computeIfAbsent(sampleKey, (k) -> fail()));
+        UnsupportedOperationException.class, () -> map.computeIfAbsent(sampleKey, k -> fail()));
     assertThrows(
         UnsupportedOperationException.class,
         () -> map.computeIfPresent(sampleKey, (k, v) -> fail()));

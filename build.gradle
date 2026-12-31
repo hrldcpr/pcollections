@@ -8,7 +8,7 @@ plugins {
 defaultTasks 'build'
 
 group = 'org.pcollections'
-version = '5.0.0-SNAPSHOT'
+version = '5.0.2-SNAPSHOT'
 
 description = """PCollections"""
 
@@ -95,5 +95,9 @@ publishing {
 }
 
 signing {
+    // sign using the gpg command, so no ~/.gradle/gradle.properties setup is needed
+    // (the trailing ! makes gpg use the primary key rather than its signing subkey)
+    project.ext['signing.gnupg.keyName'] = 'DEE12B9896F97E34!'
+    useGpgCmd()
     sign(publishing.publications.mavenJava)
 }

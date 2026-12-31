@@ -194,5 +194,4 @@ public class UtilityTest extends TestCase {
     assertEquals(0, HashTreePBag.empty().plus(null).hashCode());
     assertEquals(0, HashTreePBag.empty().hashCode());
   }
-
 }
