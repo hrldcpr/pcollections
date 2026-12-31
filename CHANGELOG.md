@@ -5,7 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased 6.0.0]
+## [Unreleased]
+
+-
+
+## [6.0.0] - 2026-12-30
 
 - Remove every occurrence in `TreePVector.minusAll` [[#131](https://github.com/hrldcpr/pcollections/pull/131) by [@mislam09](https://github.com/mislam09)]
   This is a bug fix but it is also a **breaking change**: `TreePVector.minusAll()` and `AmortizedPQueue.minusAll()` used to only remove one of each element, but now they remove all occurrences of each element.
