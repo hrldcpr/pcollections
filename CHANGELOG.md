@@ -5,7 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased 5.x.x]
+## [Unreleased 6.0.0]
+
+- Remove every occurrence in `TreePVector.minusAll` [[#131](https://github.com/hrldcpr/pcollections/pull/131) by [@mislam09](https://github.com/mislam09)]
+
+## [5.0.1] - 2026-12-30
 
 - Reuse map-backed sets and bags when bulk operations leave the map unchanged [[#132](https://github.com/hrldcpr/pcollections/pull/132) by [@arimu1](https://github.com/arimu1)]
 - Add unit tests for `MapPBag` and `MapPSet` [[#130](https://github.com/hrldcpr/pcollections/pull/130) by [@hippi345](https://github.com/hippi345)]
