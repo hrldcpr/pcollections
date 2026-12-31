@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased 6.0.0]
 
 - Remove every occurrence in `TreePVector.minusAll` [[#131](https://github.com/hrldcpr/pcollections/pull/131) by [@mislam09](https://github.com/mislam09)]
+  This is a bug fix but it is also a **breaking change**: `TreePVector.minusAll()` and `AmortizedPQueue.minusAll()` used to only remove one of each element, but now they remove all occurrences of each element.
+  This is consistent with the documentation and the other PCollections `minusAll()` methods and Java Collections `removeAll()` methods.
 
 ## [5.0.1] - 2026-12-30
 
