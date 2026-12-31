@@ -95,5 +95,9 @@ publishing {
 }
 
 signing {
+    // sign using the gpg command, so no ~/.gradle/gradle.properties setup is needed
+    // (the trailing ! makes gpg use the primary key rather than its signing subkey)
+    project.ext['signing.gnupg.keyName'] = 'DEE12B9896F97E34!'
+    useGpgCmd()
     sign(publishing.publications.mavenJava)
 }
