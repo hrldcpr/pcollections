@@ -5,9 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [Unreleased 5.x.x]
 
-- ...
+- Reuse map-backed sets and bags when bulk operations leave the map unchanged [[#132](https://github.com/hrldcpr/pcollections/pull/132)] by [@arimu1](https://github.com/arimu1)
+- Add unit tests for `MapPBag` and `MapPSet` [[#130](https://github.com/hrldcpr/pcollections/pull/130)] by [@hippi345](https://github.com/hippi345)
+- Fix `AmortizedPQueue.element()` for null heads [[#129](https://github.com/hrldcpr/pcollections/pull/129)] by [@AlexXuz](https://github.com/AlexXuz)
+- Fix bag hash codes for null elements [[#127](https://github.com/hrldcpr/pcollections/pull/127)] by [@PHJ2000](https://github.com/PHJ2000)
+- Fix broken javadoc.io links in README [[#128](https://github.com/hrldcpr/pcollections/pull/128)] by [@davidboden](https://github.com/davidboden)
 
 ## [5.0.0] - 2025-07-23
 
