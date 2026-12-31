@@ -6,6 +6,7 @@
 
 package org.pcollections;
 
+import java.util.Arrays;
 import java.util.Collection;
 
 /**
@@ -37,6 +38,26 @@ public final class HashTreePBag {
    */
   public static <E> MapPBag<E> singleton(final E e) {
     return HashTreePBag.<E>empty().plus(e);
+  }
+
+  /**
+   * @param <E>
+   * @return an empty bag (same as {@link #empty()})
+   */
+  public static <E> MapPBag<E> of() {
+    return empty();
+  }
+
+  /**
+   * Creates a bag containing the given elements (duplicates are kept).
+   *
+   * @param <E>
+   * @param elements
+   * @return a bag of the given elements
+   */
+  @SafeVarargs
+  public static <E> MapPBag<E> of(final E... elements) {
+    return from(Arrays.asList(elements));
   }
 
   /**

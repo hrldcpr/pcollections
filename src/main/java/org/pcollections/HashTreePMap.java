@@ -47,6 +47,79 @@ public final class HashTreePMap {
   /**
    * @param <K>
    * @param <V>
+   * @return an empty map (same as {@link #empty()})
+   */
+  public static <K, V> HashPMap<K, V> of() {
+    return empty();
+  }
+
+  /** @return a map containing the single given entry */
+  public static <K, V> HashPMap<K, V> of(final K k1, final V v1) {
+    return HashTreePMap.<K, V>empty().plus(k1, v1);
+  }
+
+  /** @return a map containing the two given entries */
+  public static <K, V> HashPMap<K, V> of(final K k1, final V v1, final K k2, final V v2) {
+    return HashTreePMap.<K, V>empty().plus(k1, v1).plus(k2, v2);
+  }
+
+  /** @return a map containing the three given entries */
+  public static <K, V> HashPMap<K, V> of(
+      final K k1, final V v1, final K k2, final V v2, final K k3, final V v3) {
+    return HashTreePMap.<K, V>empty().plus(k1, v1).plus(k2, v2).plus(k3, v3);
+  }
+
+  /** @return a map containing the four given entries */
+  public static <K, V> HashPMap<K, V> of(
+      final K k1,
+      final V v1,
+      final K k2,
+      final V v2,
+      final K k3,
+      final V v3,
+      final K k4,
+      final V v4) {
+    return HashTreePMap.<K, V>empty().plus(k1, v1).plus(k2, v2).plus(k3, v3).plus(k4, v4);
+  }
+
+  /** @return a map containing the five given entries */
+  public static <K, V> HashPMap<K, V> of(
+      final K k1,
+      final V v1,
+      final K k2,
+      final V v2,
+      final K k3,
+      final V v3,
+      final K k4,
+      final V v4,
+      final K k5,
+      final V v5) {
+    return HashTreePMap.<K, V>empty()
+        .plus(k1, v1)
+        .plus(k2, v2)
+        .plus(k3, v3)
+        .plus(k4, v4)
+        .plus(k5, v5);
+  }
+
+  /**
+   * @param <K>
+   * @param <V>
+   * @param entries
+   * @return a map containing the given entries
+   */
+  @SafeVarargs
+  public static <K, V> HashPMap<K, V> ofEntries(final Entry<? extends K, ? extends V>... entries) {
+    HashPMap<K, V> map = empty();
+    for (final Entry<? extends K, ? extends V> entry : entries) {
+      map = map.plus(entry.getKey(), entry.getValue());
+    }
+    return map;
+  }
+
+  /**
+   * @param <K>
+   * @param <V>
    * @param map
    * @return empty().plusAll(map)
    */

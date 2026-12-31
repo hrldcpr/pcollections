@@ -9,6 +9,7 @@ package org.pcollections;
 import static java.util.Objects.requireNonNull;
 
 import java.io.Serializable;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
@@ -42,6 +43,26 @@ public class OrderedPSet<E> extends AbstractUnmodifiableSet<E> implements PSet<E
 
   public static <E> OrderedPSet<E> singleton(final E e) {
     return OrderedPSet.<E>empty().plus(e);
+  }
+
+  /**
+   * @param <E>
+   * @return an empty set (same as {@link #empty()})
+   */
+  public static <E> OrderedPSet<E> of() {
+    return empty();
+  }
+
+  /**
+   * Creates an insertion-ordered set from the given elements; duplicates are ignored.
+   *
+   * @param <E>
+   * @param elements
+   * @return an ordered set of the given elements
+   */
+  @SafeVarargs
+  public static <E> OrderedPSet<E> of(final E... elements) {
+    return from(Arrays.asList(elements));
   }
 
   private final PMap<E, Long> ids;

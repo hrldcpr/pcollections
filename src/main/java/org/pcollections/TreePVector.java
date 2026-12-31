@@ -56,6 +56,30 @@ public class TreePVector<E> extends AbstractUnmodifiableList<E>
 
   /**
    * @param <E>
+   * @return an empty vector (same as {@link #empty()})
+   */
+  public static <E> TreePVector<E> of() {
+    return empty();
+  }
+
+  /**
+   * Creates a vector containing the given elements, in order.
+   *
+   * @param <E>
+   * @param elements
+   * @return a vector of the given elements
+   */
+  @SafeVarargs
+  public static <E> TreePVector<E> of(final E... elements) {
+    TreePVector<E> vector = empty();
+    for (final E e : elements) {
+      vector = vector.plus(e);
+    }
+    return vector;
+  }
+
+  /**
+   * @param <E>
    * @param list
    * @return empty().plusAll(list)
    */

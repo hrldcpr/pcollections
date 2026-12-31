@@ -41,6 +41,30 @@ public final class HashTreePSet {
 
   /**
    * @param <E>
+   * @return an empty set (same as {@link #empty()})
+   */
+  public static <E> MapPSet<E> of() {
+    return empty();
+  }
+
+  /**
+   * Creates a set containing the given elements; duplicates are ignored.
+   *
+   * @param <E>
+   * @param elements
+   * @return a set of the given elements
+   */
+  @SafeVarargs
+  public static <E> MapPSet<E> of(final E... elements) {
+    MapPSet<E> set = empty();
+    for (final E e : elements) {
+      set = set.plus(e);
+    }
+    return set;
+  }
+
+  /**
+   * @param <E>
    * @param list
    * @return empty().plusAll(map)
    */
