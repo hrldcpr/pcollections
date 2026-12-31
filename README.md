@@ -7,6 +7,22 @@ A Persistent Java Collections Library
 
 ### Overview
 
+PCollections is in the [Maven Central repository](https://central.sonatype.com/artifact/org.pcollections/pcollections). The Maven coordinates for PCollections are:
+
+```xml
+<dependency>
+    <groupId>org.pcollections</groupId>
+    <artifactId>pcollections</artifactId>
+    <version>6.0.0</version>
+</dependency>
+```
+
+or Gradle:
+
+```groovy
+compile 'org.pcollections:pcollections:6.0.0'
+```
+
 PCollections serves as a [persistent](https://en.wikipedia.org/wiki/Persistent_data_structure) and immutable analogue of the Java Collections Framework. This includes **efficient**, **thread-safe**, **generic**, **immutable**, and **persistent** stacks, maps, vectors, sets, and bags, **compatible** with their Java Collections counterparts.
 
 Persistent and immutable datatypes are increasingly appreciated as a **simple**, **design-friendly**, **concurrency-friendly**, and sometimes more time- and space-efficient alternative to mutable datatypes.
@@ -61,22 +77,6 @@ PCollections are highly interoperable with Java Collections:
 - Every PSortedSet is a java.util.SortedSet and java.util.NavigableSet.
 
 PCollections uses [Semantic Versioning](https://semver.org/), which establishes a strong correspondence between API changes and version numbering.
-
-PCollections is in the [Maven Central repository](https://central.sonatype.com/artifact/org.pcollections/pcollections). The Maven coordinates for PCollections are:
-
-```xml
-<dependency>
-    <groupId>org.pcollections</groupId>
-    <artifactId>pcollections</artifactId>
-    <version>6.0.0</version>
-</dependency>
-```
-
-or Gradle:
-
-```groovy
-compile 'org.pcollections:pcollections:6.0.0'
-```
 
 ### Example Code
 
