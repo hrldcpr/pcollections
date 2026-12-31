@@ -7,7 +7,6 @@
 package org.pcollections;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.Map;
@@ -582,34 +581,39 @@ final class KVTree<K, V> implements Map.Entry<K, V>, Serializable {
     /** whether we're iterating from left to right (vs. right to left) */
     private final boolean isLeftToRight;
 
-    /** node that we need to enter */
-    private KVTree<K, V> nextSubtree; // for laziness
-
     /** nodes that we've recursed into, but not yet returned */
-    private final ArrayList<KVTree<K, V>> stack = new ArrayList<>();
+    private final KVTree<K, V>[] stack;
 
+    private int depth;
+
+    @SuppressWarnings("unchecked")
     EntryIterator(final KVTree<K, V> tree, final boolean isLeftToRight) {
       this.isLeftToRight = isLeftToRight;
-      this.nextSubtree = tree;
+      this.stack = (KVTree<K, V>[]) new KVTree<?, ?>[tree.height];
+      gotoMinOf(tree);
     }
 
     @Override
     public boolean hasNext() {
-      return this.nextSubtree.size > 0 || this.stack.size() > 0;
+      return this.depth > 0;
     }
 
     @Override
     public Map.Entry<K, V> next() {
-      while (this.nextSubtree.size > 0) {
-        this.stack.add(this.nextSubtree);
-        this.nextSubtree = firstChild(this.nextSubtree);
-      }
-      if (this.stack.isEmpty()) {
+      if (this.depth == 0) {
         throw new NoSuchElementException();
       }
-      final KVTree<K, V> result = this.stack.remove(this.stack.size() - 1);
-      this.nextSubtree = secondChild(result);
+      final KVTree<K, V> result = this.stack[--this.depth];
+      this.stack[this.depth] = null;
+      gotoMinOf(secondChild(result));
       return result;
+    }
+
+    private void gotoMinOf(KVTree<K, V> node) {
+      while (node.size > 0) {
+        this.stack[this.depth++] = node;
+        node = firstChild(node);
+      }
     }
 
     private KVTree<K, V> firstChild(final KVTree<K, V> node) {

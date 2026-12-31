@@ -6,6 +6,7 @@
 
 package org.pcollections.tests;
 
+import static org.junit.jupiter.api.Assertions.assertIterableEquals;
 import static org.pcollections.tests.util.NullCheckAssertions.assertMapAllowsNullValues;
 import static org.pcollections.tests.util.NullCheckAssertions.assertMapForbidsNullCollections;
 import static org.pcollections.tests.util.NullCheckAssertions.assertMapForbidsNullKeys;
@@ -15,6 +16,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Random;
+import java.util.TreeMap;
+
 import junit.framework.TestCase;
 import org.pcollections.IntTreePMap;
 import org.pcollections.PMap;
@@ -73,6 +76,7 @@ public class IntTreePMapTest extends TestCase {
       assertEquals(map.size(), pmap.size());
       UtilityTest.assertEqualsAndHash(map, pmap);
       UtilityTest.assertEqualsAndHash(map.entrySet(), pmap.entrySet());
+      assertIterableEquals(new TreeMap<>(map).entrySet(), pmap.entrySet());
 
       UtilityTest.assertEqualsAndHash(pmap, IntTreePMap.from(pmap));
       UtilityTest.assertEqualsAndHash(IntTreePMap.empty(), pmap.minusAll(pmap.keySet()));
@@ -91,6 +95,9 @@ public class IntTreePMapTest extends TestCase {
   public void testIterator() {
     UtilityTest.iteratorExceptions(IntTreePMap.empty().entrySet().iterator());
     UtilityTest.iteratorExceptions(IntTreePMap.singleton(10, "test").entrySet().iterator());
+    IntTreePMap<Integer> map = IntTreePMap.empty();
+    for (int i = 0; i < 4095; i++) map = map.plus(i, i);
+    UtilityTest.iteratorExceptions(map.entrySet().iterator());
   }
 
   public void testSingleton() {

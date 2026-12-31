@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.Random;
 import org.openjdk.jmh.annotations.*;
 import org.openjdk.jmh.annotations.Benchmark;
+import org.openjdk.jmh.infra.Blackhole;
 import org.pcollections.*;
 
 @State(Scope.Thread)
@@ -211,8 +212,10 @@ public class Benchmarks {
   }
 
   @Benchmark
-  public void iterator(CollectionsWithIterator lrl) {
-    collectionIterator(collections.get(lrl.testAgainst).get(lrl.testWith));
+  public void iterator(CollectionsWithIterator lrl, Blackhole blackhole) {
+    for (Object value : collections.get(lrl.testAgainst).get(lrl.testWith)) {
+      blackhole.consume(value);
+    }
   }
 
   // --- hash map construction ---
@@ -299,12 +302,6 @@ public class Benchmarks {
 
   private static List listGet(final List c) {
     for (int i = 0; i < c.size(); i++) c.get(i);
-    return c;
-  }
-
-  private static Collection collectionIterator(final Collection c) {
-    for (@SuppressWarnings("unused") Object e : c)
-      ;
     return c;
   }
 }
