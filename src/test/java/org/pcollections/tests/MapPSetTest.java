@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
@@ -124,9 +123,7 @@ public class MapPSetTest extends TestCase {
     assertEquals(
         HashTreePSet.from(Arrays.asList("a", "b")),
         MapPSet.from(HashTreePMap.<String, Object>empty(), Arrays.asList("a", "b")));
-    assertEquals(
-        HashTreePSet.from(Arrays.asList("existing", "x")),
-        MapPSet.from(map, "x"));
+    assertEquals(HashTreePSet.from(Arrays.asList("existing", "x")), MapPSet.from(map, "x"));
     assertEquals(HashTreePSet.from(map.keySet()), MapPSet.from(map));
   }
 

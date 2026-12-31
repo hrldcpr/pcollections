@@ -136,8 +136,7 @@ public class MapPBagTest extends TestCase {
   }
 
   public void testNullElements() {
-    PBag<String> bag =
-        MapPBag.<String>empty(HashTreePMap.empty()).plus(null).plus("x").plus(null);
+    PBag<String> bag = MapPBag.<String>empty(HashTreePMap.empty()).plus(null).plus("x").plus(null);
     assertEquals(3, bag.size());
     assertTrue(bag.contains(null));
     assertEquals(2, countOccurrences(bag, null));

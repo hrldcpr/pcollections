@@ -1,11 +1,11 @@
 First time setup:
 
 - figure out Maven Central login and GPG keys, good luck with that...
-- download `google-java-format-1.21.0-all-deps.jar` from https://github.com/google/google-java-format/releases
+- download `google-java-format-2.0.0-all-deps.jar` from https://github.com/google/google-java-format/releases
 
 To release:
 
-- `java -jar google-java-format-1.21.0-all-deps.jar --replace src/**.java` (note this uses Fish Shell syntax, you'll need to do something else in other shells)
+- `java -jar google-java-format-2.0.0-all-deps.jar --replace src/**.java` (note this uses Fish Shell syntax, you'll need to do something else in other shells)
 - `./gradlew test`
 - remove -SNAPSHOT from the version in build.gradle
 - commit with a tag
