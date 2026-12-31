@@ -49,7 +49,6 @@ task copyJavadocDocFiles(type: Copy) {
 
 javadoc {
     dependsOn copyJavadocDocFiles // https://github.com/gradle/gradle/issues/4046
-    options.addBooleanOption('Xdoclint:none', true) // https://github.com/hrldcpr/pcollections/issues/62
 }
 
 publishing {
