@@ -64,4 +64,12 @@ class AmortizedPQueueTest {
     assertEquals("value", queue.peek());
     assertEquals(1, queue.size());
   }
+
+  @Test
+  void minusAllRemovesEveryOccurrence() {
+    PQueue<String> queue =
+        AmortizedPQueue.<String>empty().plusAll(Arrays.asList("a", "b", "a", "c", "b"));
+    assertEquals(Arrays.asList("c"), queue.minusAll(Arrays.asList("a", "b")));
+    assertEquals(Arrays.asList("b", "a", "c", "b"), queue.minus("a"));
+  }
 }
