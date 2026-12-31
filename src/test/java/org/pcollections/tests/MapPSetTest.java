@@ -13,6 +13,7 @@ import static org.pcollections.tests.util.UnmodifiableAssertions.assertSetMutato
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -86,6 +87,16 @@ public class MapPSetTest extends TestCase {
       UtilityTest.assertEqualsAndHash(HashTreePSet.empty(), pset.minusAll(pset));
       UtilityTest.assertEqualsAndHash(pset, pset.plusAll(pset));
     }
+  }
+
+  public void testBulkOperationsReuseUnchangedSet() {
+    MapPSet<String> set = MapPSetTest.<String>emptySet().plus("a");
+    assertSame(set, set.plusAll(Collections.emptyList()));
+    assertSame(set, set.minusAll(Collections.emptyList()));
+    assertSame(set, set.minusAll(Arrays.asList("b", "c")));
+    assertEquals(2, set.plusAll(Collections.singleton("b")).size());
+    assertTrue(set.minusAll(Collections.singleton("a")).isEmpty());
+    assertEquals(1, set.size());
   }
 
   public void testBehavesLikeHashTreePSet() {

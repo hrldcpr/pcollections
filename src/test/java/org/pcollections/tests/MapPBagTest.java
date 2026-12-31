@@ -74,6 +74,14 @@ public class MapPBagTest extends TestCase {
     }
   }
 
+  public void testMinusAllReusesUnchangedBag() {
+    MapPBag<String> bag = MapPBagTest.<String>emptyBag().plus("a").plus("a");
+    assertSame(bag, bag.minusAll(Collections.emptyList()));
+    assertSame(bag, bag.minusAll(Arrays.asList("b", "c")));
+    assertTrue(bag.minusAll(Arrays.asList("a", "b")).isEmpty());
+    assertEquals(2, bag.size());
+  }
+
   public void testMinusAllRemovesEveryOccurrence() {
     PBag<String> bag =
         MapPBag.<String>empty(HashTreePMap.empty())
