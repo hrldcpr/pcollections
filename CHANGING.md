@@ -12,7 +12,7 @@ To release:
 - `./gradlew test`
 - remove -SNAPSHOT from the version in build.gradle
 - commit with a tag
-- `./gradlew publish`
+- `./gradlew clean publish`
 - `cd build/repo && tar cvzf archive.tgz org/`
 - go to https://central.sonatype.com/ and log in and click Publish Component
 - for Deployment Name use "org.pcollections:pcollections:4.3.2" (replace with actual version)
