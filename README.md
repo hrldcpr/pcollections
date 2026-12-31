@@ -62,7 +62,7 @@ PCollections are highly interoperable with Java Collections:
 
 PCollections uses [Semantic Versioning](https://semver.org/), which establishes a strong correspondence between API changes and version numbering.
 
-PCollections is in the [Maven Central repository](https://search.maven.org/search?q=g:org.pcollections), under org.pcollections. Thus the Maven coordinates for PCollections are:
+PCollections is in the [Maven Central repository](https://central.sonatype.com/artifact/org.pcollections/pcollections). The Maven coordinates for PCollections are:
 
 ```xml
 <dependency>
