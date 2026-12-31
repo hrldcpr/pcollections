@@ -9,6 +9,7 @@ package org.pcollections;
 import static java.util.Objects.requireNonNull;
 
 import java.io.Serializable;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -47,6 +48,26 @@ public final class ConsPStack<E> extends AbstractUnmodifiableSequentialList<E>
    */
   public static <E> ConsPStack<E> singleton(final E e) {
     return ConsPStack.<E>empty().plus(e);
+  }
+
+  /**
+   * @param <E>
+   * @return an empty stack (same as {@link #empty()})
+   */
+  public static <E> ConsPStack<E> of() {
+    return empty();
+  }
+
+  /**
+   * Creates a stack consisting of the given elements, in the given order.
+   *
+   * @param <E>
+   * @param elements
+   * @return a stack of the given elements
+   */
+  @SafeVarargs
+  public static <E> ConsPStack<E> of(final E... elements) {
+    return from(Arrays.asList(elements));
   }
 
   /**

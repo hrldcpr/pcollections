@@ -27,6 +27,30 @@ public class AmortizedPQueue<E> extends AbstractUnmodifiableQueue<E>
     return (AmortizedPQueue<E>) EMPTY;
   }
 
+  /**
+   * @param <E>
+   * @return an empty queue (same as {@link #empty()})
+   */
+  public static <E> AmortizedPQueue<E> of() {
+    return empty();
+  }
+
+  /**
+   * Creates a queue containing the given elements, in FIFO order.
+   *
+   * @param <E>
+   * @param elements
+   * @return a queue of the given elements
+   */
+  @SafeVarargs
+  public static <E> AmortizedPQueue<E> of(final E... elements) {
+    AmortizedPQueue<E> queue = empty();
+    for (final E e : elements) {
+      queue = queue.plus(e);
+    }
+    return queue;
+  }
+
   private final PStack<E> front;
   private final PStack<E> back;
 
