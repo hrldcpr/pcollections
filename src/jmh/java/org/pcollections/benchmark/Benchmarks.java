@@ -111,6 +111,11 @@ public class Benchmarks {
   }
 
   @Benchmark
+  public TreePVector<?> treePVector_plusAll(LinearAndRandom lr) {
+    return TreePVector.empty().plusAll(collections.get(lr.testAgainst).get(ARRAY_LIST));
+  }
+
+  @Benchmark
   public void ordered_pset_plus(LinearAndRandom lr) {
     OrderedPSet set = OrderedPSet.empty();
     pCollectionPlus(set, baseList.get(lr.testAgainst));
