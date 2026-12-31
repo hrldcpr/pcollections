@@ -8,6 +8,7 @@ package org.pcollections.tests;
 
 import static java.util.Arrays.asList;
 
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -90,6 +91,14 @@ public class TreePVectorTest extends TestCase {
       int end = r.nextInt(pvec.size() + 1), start = r.nextInt(end + 1);
       UtilityTest.assertEqualsAndHash(pvec.subList(start, end), list.subList(start, end));
     }
+  }
+
+  public void testPlusAllAppendsInOrder() {
+    TreePVector<Integer> vector = TreePVector.from(asList(1, null, 2));
+    assertSame(vector, vector.plusAll(Collections.emptyList()));
+    assertEquals(asList(1, null, 2, null, 3, 3), vector.plusAll(asList(null, 3, 3)));
+    assertEquals(asList(1, null, 2, 1, null, 2), vector.plusAll(vector));
+    assertEquals(asList(1, null, 2), vector);
   }
 
   /** Compares minusAll() to java.util.List.removeAll(), with many equal elements. */

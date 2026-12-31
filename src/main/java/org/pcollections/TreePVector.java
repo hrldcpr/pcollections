@@ -127,9 +127,11 @@ public class TreePVector<E> extends AbstractUnmodifiableList<E>
   }
 
   public TreePVector<E> plusAll(final Collection<? extends E> list) {
-    TreePVector<E> result = this;
-    for (E e : list) result = result.plus(e);
-    return result;
+    IntTreePMap<E> map = this.map;
+    int i = size();
+    for (E e : list) map = map.plus(i++, e);
+    if (map == this.map) return this;
+    return new TreePVector<E>(map);
   }
 
   public TreePVector<E> minusAll(final Collection<?> list) {
