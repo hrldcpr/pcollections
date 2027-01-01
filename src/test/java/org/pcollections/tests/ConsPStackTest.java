@@ -137,6 +137,19 @@ public class ConsPStackTest extends TestCase {
     }
   }
 
+  public void testFromLargeCollectionStackOverflowRegression() {
+    List<Integer> list = new LinkedList<Integer>();
+    for (int i = 0; i < 100000; i++) {
+      list.add(i % 10 == 0 ? null : i % 1003);
+    }
+
+    // Constructing from an ordinary collection must preserve iteration order without recursion.
+    ConsPStack<Integer> stack = ConsPStack.from(list);
+    assertEquals(list.size(), stack.size());
+    assertEquals(list, stack);
+    assertSame(stack, ConsPStack.from(stack));
+  }
+
   public void testSubListStackOverflowRegression() {
     PStack<Integer> s = ConsPStack.empty();
     for (int i = 0; i < 20000; i++) {

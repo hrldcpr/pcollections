@@ -9,8 +9,8 @@ package org.pcollections;
 import static java.util.Objects.requireNonNull;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
@@ -60,13 +60,14 @@ public final class ConsPStack<E> extends AbstractUnmodifiableSequentialList<E>
       return (ConsPStack<E>) list; // (actually we only know it's ConsPStack<? extends E>)
     // but that's good enough for an immutable
     // (i.e. we can't mess someone else up by adding the wrong type to it)
-    return ConsPStack.<E>from(list.iterator());
-  }
-
-  private static <E> ConsPStack<E> from(final Iterator<? extends E> i) {
-    if (!i.hasNext()) return empty();
-    E e = i.next();
-    return ConsPStack.<E>from(i).plus(e);
+    // plus prepends, so buffer the iteration order and push from the end. This avoids one
+    // recursive call per element and keeps construction linear even for linked collections.
+    ArrayList<E> elements = new ArrayList<>(list);
+    ConsPStack<E> result = empty();
+    for (int i = elements.size() - 1; i >= 0; i--) {
+      result = result.plus(elements.get(i));
+    }
+    return result;
   }
 
   //// PRIVATE CONSTRUCTORS ////
