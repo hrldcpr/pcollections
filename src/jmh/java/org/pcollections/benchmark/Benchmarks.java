@@ -38,6 +38,7 @@ public class Benchmarks {
     ARRAY_LIST,
     CONS_P_STACK,
     TREE_P_VECTOR,
+    TREE_P_SET,
     HASH_SET,
     HASH_TREE_P_SET,
     HASH_TREE_P_BAG,
@@ -74,6 +75,7 @@ public class Benchmarks {
       cs.put(ARRAY_LIST, collectionAdd(new ArrayList(), list));
       cs.put(CONS_P_STACK, pCollectionPlus(ConsPStack.empty(), list));
       cs.put(TREE_P_VECTOR, pCollectionPlus(TreePVector.empty(), list));
+      cs.put(TREE_P_SET, pCollectionPlus(TreePSet.<Integer>empty(), list));
       cs.put(HASH_SET, collectionAdd(new HashSet(), list));
       cs.put(HASH_TREE_P_SET, pCollectionPlus(HashTreePSet.empty(), list));
       cs.put(HASH_TREE_P_BAG, pCollectionPlus(HashTreePBag.empty(), list));
@@ -203,6 +205,7 @@ public class Benchmarks {
       "ARRAY_LIST",
       "CONS_P_STACK",
       "TREE_P_VECTOR",
+      "TREE_P_SET",
       "HASH_SET",
       "HASH_TREE_P_SET",
       "HASH_TREE_P_BAG",
