@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.Random;
 import org.openjdk.jmh.annotations.*;
 import org.openjdk.jmh.annotations.Benchmark;
+import org.openjdk.jmh.infra.Blackhole;
 import org.pcollections.*;
 
 @State(Scope.Thread)
@@ -37,6 +38,7 @@ public class Benchmarks {
     ARRAY_LIST,
     CONS_P_STACK,
     TREE_P_VECTOR,
+    TREE_P_SET,
     HASH_SET,
     HASH_TREE_P_SET,
     HASH_TREE_P_BAG,
@@ -73,6 +75,7 @@ public class Benchmarks {
       cs.put(ARRAY_LIST, collectionAdd(new ArrayList(), list));
       cs.put(CONS_P_STACK, pCollectionPlus(ConsPStack.empty(), list));
       cs.put(TREE_P_VECTOR, pCollectionPlus(TreePVector.empty(), list));
+      cs.put(TREE_P_SET, pCollectionPlus(TreePSet.<Integer>empty(), list));
       cs.put(HASH_SET, collectionAdd(new HashSet(), list));
       cs.put(HASH_TREE_P_SET, pCollectionPlus(HashTreePSet.empty(), list));
       cs.put(HASH_TREE_P_BAG, pCollectionPlus(HashTreePBag.empty(), list));
@@ -202,6 +205,7 @@ public class Benchmarks {
       "ARRAY_LIST",
       "CONS_P_STACK",
       "TREE_P_VECTOR",
+      "TREE_P_SET",
       "HASH_SET",
       "HASH_TREE_P_SET",
       "HASH_TREE_P_BAG",
@@ -211,8 +215,10 @@ public class Benchmarks {
   }
 
   @Benchmark
-  public void iterator(CollectionsWithIterator lrl) {
-    collectionIterator(collections.get(lrl.testAgainst).get(lrl.testWith));
+  public void iterator(CollectionsWithIterator lrl, Blackhole blackhole) {
+    for (Object value : collections.get(lrl.testAgainst).get(lrl.testWith)) {
+      blackhole.consume(value);
+    }
   }
 
   // --- hash map construction ---
@@ -299,12 +305,6 @@ public class Benchmarks {
 
   private static List listGet(final List c) {
     for (int i = 0; i < c.size(); i++) c.get(i);
-    return c;
-  }
-
-  private static Collection collectionIterator(final Collection c) {
-    for (@SuppressWarnings("unused") Object e : c)
-      ;
     return c;
   }
 }

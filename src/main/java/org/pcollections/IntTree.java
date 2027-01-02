@@ -8,6 +8,7 @@ package org.pcollections;
 
 import java.io.Serializable;
 import java.util.AbstractMap.SimpleImmutableEntry;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Map.Entry;
 import java.util.NoSuchElementException;
@@ -247,23 +248,28 @@ class IntTree<V> implements Serializable {
 
   //// entrySet().iterator() IMPLEMENTATION ////
   private static final class EntryIterator<V> implements Iterator<Entry<Integer, V>> {
-    private PStack<IntTree<V>> stack = ConsPStack.empty(); // path of nonempty nodes
+    private IntTree<V>[] stack; // path of nonempty nodes
+    private int depth;
     private int key = 0; // note we use _int_ here since this is a truly absolute key
 
+    @SuppressWarnings("unchecked")
     EntryIterator(final IntTree<V> root) {
+      // Allow some imbalance beyond the minimum height; grow for deeper paths.
+      final int minHeight = Integer.SIZE - Integer.numberOfLeadingZeros(root.size);
+      stack = (IntTree<V>[]) new IntTree<?>[minHeight + minHeight / 2];
       gotoMinOf(root);
     }
 
     public boolean hasNext() {
-      return stack.size() > 0;
+      return depth > 0;
     }
 
     public Entry<Integer, V> next() {
-      if (stack.isEmpty()) {
+      if (depth == 0) {
         throw new NoSuchElementException();
       }
 
-      IntTree<V> node = stack.get(0);
+      IntTree<V> node = stack[depth - 1];
       final Entry<Integer, V> result = new SimpleImmutableEntry<Integer, V>(key, node.value);
 
       // find next node.
@@ -275,11 +281,11 @@ class IntTree<V> implements Serializable {
       else // can't descend to the right -- try ascending to the right
       while (true) { // find current node's least larger ancestor, if any
           key -= node.key; // revert to parent's key
-          stack = stack.subList(1); // climb up to parent
+          stack[--depth] = null; // climb up to parent
           // if parent was larger than child or there was no parent, we're done:
-          if (node.key < 0 || stack.size() == 0) break;
+          if (node.key < 0 || depth == 0) break;
           // otherwise parent was smaller -- try its parent:
-          node = stack.get(0);
+          node = stack[depth - 1];
         }
 
       return result;
@@ -292,9 +298,16 @@ class IntTree<V> implements Serializable {
     // extend the stack to its least non-empty node:
     private void gotoMinOf(IntTree<V> node) {
       while (node.size > 0) {
-        stack = stack.plus(node);
+        growStack();
+        stack[depth++] = node;
         key += node.key;
         node = node.left;
+      }
+    }
+
+    private void growStack() {
+      if (depth == stack.length) {
+        stack = Arrays.copyOf(stack, depth * 2);
       }
     }
   }
